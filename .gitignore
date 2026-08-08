@@ -1,0 +1,14 @@
+# Local and editor files
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Common credential and environment files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
