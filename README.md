@@ -1,6 +1,6 @@
 # Building a Governed AI Context Layer
 
-**A technical product management case study** · Eric Lawler · August 2026
+**A technical product management case study** · [Eric Lawler](https://www.linkedin.com/in/ericlawler/) · August 2026
 
 > A personal system I designed and operate independently, written up as a case study in technical
 > PM thinking:
@@ -268,7 +268,17 @@ snapshot.
 - [GitHub guidance for securing deployments](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments)
 - [Atomic batch updates in the Google Docs API](https://developers.google.com/workspace/docs/api/concepts/request-response#batch_updates)
 
-Copyright 2026 Eric Lawler. All rights reserved.
+---
+
+## About
+
+Written by **Eric Lawler**, a technical product manager working on AI-assisted product systems.
+If this was useful, or you are solving something similar, I would like to hear about it —
+[connect on LinkedIn](https://www.linkedin.com/in/ericlawler/) or start a
+[discussion](https://github.com/erlawler/governed-ai-context-layer/discussions).
+
+Copyright 2026 Eric Lawler. Licensed under [CC BY 4.0](LICENSE) — share and adapt with
+attribution.
 
 Product names belong to their respective owners. This independent case study is not affiliated
 with or endorsed by any named platform provider.
