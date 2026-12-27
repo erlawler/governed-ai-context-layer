@@ -17,34 +17,17 @@ This public repository contains a technical product management case study. Keep 
 | Public scope or reporting instructions | Check [SECURITY.md](SECURITY.md) and the credential exclusions in `.gitignore`. Keep vulnerability reports private. |
 | Attribution or reuse language | Check the [CC BY 4.0 license](LICENSE) and the README's About section. Preserve the independent project disclaimer. |
 
+## Cloud sessions
+
+In a new session, confirm this repository and the intended branch before editing. For a review, compare the full commit with the current pull request head. Use the exact base shown by GitHub. For new work, start from the latest `main`.
+
+- Run `bash scripts/cloud-check.sh --setup` from the root to prepare a trusted checkout without running the suite.
+- Run `bash scripts/cloud-check.sh` for the checks below. It stops on the first failure. Keep the output and commit ID in the PR handoff.
+- For a read-only handoff, use `/cloud-handoff` in Claude Code or `$cloud-handoff` in Codex. If the command is missing, read [the shared instructions](.agents/skills/cloud-handoff/SKILL.md) directly. Never run the suite as part of that read-only report.
+
 ## Checks
 
-Run from the root with Python 3. This repository has no application test suite. The following offline check verifies the case study title, license and local file links in the three Markdown documents. It skips external URLs and page anchors.
-
-```sh
-python3 - <<'PY'
-from pathlib import Path
-import re
-from urllib.parse import unquote, urlsplit
-
-docs = [Path(name) for name in ("README.md", "SECURITY.md", "AGENTS.md")]
-readme = docs[0].read_text(encoding="utf-8")
-assert readme.startswith("# Building a Governed AI Context Layer\n")
-assert "[CC BY 4.0](LICENSE)" in readme
-assert Path("LICENSE").read_text(encoding="utf-8").startswith("Attribution 4.0 International\n")
-count = 0
-for doc in docs:
-    prose = re.sub(r"^```.*?^```$", "", doc.read_text(encoding="utf-8"), flags=re.M | re.S)
-    for link in re.findall(r"\]\(([^)\s]+)\)", prose):
-        url = urlsplit(link)
-        if url.scheme or url.netloc or not url.path:
-            continue
-        target = (doc.parent / unquote(url.path)).resolve()
-        assert Path.cwd() in target.parents and target.is_file(), (doc, link)
-        count += 1
-print(f"Checked {len(docs)} documents, {count} local file links, title and license")
-PY
-```
+The [documentation check](scripts/cloud-check.sh) uses Python 3 to verify the case study title, license and local file links in the three Markdown documents. It skips external URLs and page anchors. No dependencies, service access or application test suite are required.
 
 Read the changed sections together. Check that headings, tables and the diagram still agree. Use plain language and avoid em and en dashes in new text.
 
